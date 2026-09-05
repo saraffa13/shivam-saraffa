@@ -49,9 +49,41 @@ function FloatingChip({ label, top, left, delay }) {
   );
 }
 
+/*
+ * Same bob as FloatingChip, on a wrapper so the link's own hover transform
+ * doesn't fight the looping y. The staggered delay and the slightly different
+ * duration per icon keep the row drifting out of phase instead of pulsing in
+ * unison, which is what makes it read as alive rather than mechanical.
+ */
+function FloatingSocial({ icon, url, label, index }) {
+  return (
+    <motion.span
+      className="inline-block"
+      animate={{ y: [0, -6, 0] }}
+      transition={{
+        duration: 2.8 + index * 0.25,
+        repeat: Infinity,
+        repeatType: 'loop',
+        ease: 'easeInOut',
+        delay: 0.65 + index * 0.2,
+      }}
+    >
+      <a
+        href={url}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={label}
+        className="flex h-9 w-9 items-center justify-center rounded-lg border border-outline-variant text-on-surface-variant transition-all duration-200 hover:scale-110 hover:border-primary hover:text-primary"
+      >
+        {icon}
+      </a>
+    </motion.span>
+  );
+}
+
 export default function Hero() {
   return (
-    <section id="home" className="relative flex min-h-screen items-center overflow-hidden bg-surface">
+    <section id="home" className="stack-section relative flex min-h-screen items-center overflow-hidden bg-surface">
       <div
         className="absolute inset-0 opacity-[0.04]"
         style={{
@@ -133,17 +165,8 @@ export default function Hero() {
             transition={{ delay: 0.65 }}
             className="flex items-center gap-4"
           >
-            {socialLinks.map((social) => (
-              <a
-                key={social.label}
-                href={social.url}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={social.label}
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-outline-variant text-on-surface-variant transition-all duration-200 hover:border-primary hover:text-primary"
-              >
-                {social.icon}
-              </a>
+            {socialLinks.map((social, index) => (
+              <FloatingSocial key={social.label} {...social} index={index} />
             ))}
           </motion.div>
         </motion.div>

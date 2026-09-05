@@ -17,8 +17,35 @@
   --font-mono: "JetBrains Mono", monospace;
 }
 
+/*
+ * Light counterpart to the @theme palette above. Tailwind v4 compiles every
+ * `bg-surface` / `text-on-surface` / etc. utility down to `var(--color-*)`, so
+ * redefining those variables on a section re-themes everything inside it
+ * without touching a single utility class. Sections alternate dark and light
+ * by adding this class — see App.jsx for the order.
+ *
+ * Roles are preserved rather than values inverted: `surface-container` and
+ * `surface-high` still read as raised above the section background, and
+ * `primary` stays the softer accent with `primary-bright` the emphatic one.
+ */
+.theme-light {
+  --color-surface: #f7f9fe;
+  --color-surface-low: #eaeff9;
+  --color-surface-container: #ffffff;
+  --color-surface-high: #dde5f5;
+  --color-on-surface: #0f172a;
+  --color-on-surface-variant: #3f4a61;
+  --color-outline: #5b6478;
+  --color-outline-variant: #c5cede;
+  --color-primary: #1d4ed8;
+  --color-primary-bright: #2563eb;
+  --color-on-primary: #ffffff;
+  color-scheme: light;
+}
+
 html {
   scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
 body {
@@ -61,5 +88,36 @@ button {
 @media (max-width: 640px) {
   .section-shell {
     width: min(100% - 2rem, 1280px);
+  }
+}
+
+/*
+ * Stacked-scroll sections: a section pins to the viewport and the next one
+ * (later in the DOM, so painted on top) slides up over it. Every section must
+ * keep an opaque background or the pinned one behind it shows through.
+ *
+ * `top` is overwritten per-section from App.jsx. A section taller than the
+ * viewport needs a negative top equal to its overflow, so that it pins only
+ * once its bottom edge reaches the bottom of the screen — with a flat
+ * `top: 0` it would pin as soon as its top edge hit the top of the screen and
+ * everything below its first screenful would be unreachable. CSS can't read
+ * an element's own height, so that offset is measured in JS. The 0 here is
+ * just the correct value for a section that exactly fills the viewport.
+ */
+.stack-section {
+  position: sticky;
+  top: 0;
+  min-height: 100vh;
+}
+
+/* Every section except the first gets the lip that sells the slide-over. */
+.stack-section:not(:first-child) {
+  border-top: 1px solid var(--color-outline-variant);
+  box-shadow: 0 -24px 60px -12px rgba(0, 0, 0, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack-section {
+    position: static;
   }
 }

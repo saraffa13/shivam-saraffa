@@ -59,7 +59,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="bg-surface-low py-20">
+    <section id="contact" className="stack-section theme-light flex flex-col justify-center bg-surface-low py-20">
       <div className="section-shell">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -201,9 +201,10 @@ function Status({ status }) {
   if (!status) return null;
 
   const messages = {
-    success: ['text-green-400', 'Message sent successfully!'],
-    error: ['text-red-400', 'Failed to send. Please try again.'],
-    'missing-config': ['text-amber-300', 'Email service is not configured yet.'],
+    // Shades tuned for the light section this form sits in.
+    success: ['text-green-700', 'Message sent successfully!'],
+    error: ['text-red-700', 'Failed to send. Please try again.'],
+    'missing-config': ['text-amber-700', 'Email service is not configured yet.'],
   };
   const [color, message] = messages[status];
 

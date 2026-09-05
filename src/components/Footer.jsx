@@ -14,7 +14,7 @@ const links = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-outline-variant bg-surface-low py-8">
+    <footer className="relative z-10 border-t border-outline-variant bg-surface-low py-8">
       <div className="section-shell flex flex-col items-center justify-between gap-4 sm:flex-row">
         <p className="text-center font-mono text-xs text-outline sm:text-left">
           Copyright {new Date().getFullYear()} Shivam Kumar Saraffa. All rights reserved.

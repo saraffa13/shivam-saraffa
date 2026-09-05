@@ -98,7 +98,7 @@ const skillCategories = [
 
 export default function Skills() {
   return (
-    <section id="skills" className="bg-surface-low py-20">
+    <section id="skills" className="stack-section theme-light flex flex-col justify-center bg-surface-low py-20">
       <div className="section-shell">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -140,7 +140,10 @@ export default function Skills() {
                         whileInView={{ width: `${skill.level}%` }}
                         transition={{ duration: 1, ease: 'easeOut' }}
                         className="h-full rounded-full"
-                        style={{ background: 'linear-gradient(90deg, #adc6ff, #4d8eff)' }}
+                        style={{
+                          background:
+                            'linear-gradient(90deg, var(--color-primary), var(--color-primary-bright))',
+                        }}
                       />
                     </div>
                   </div>

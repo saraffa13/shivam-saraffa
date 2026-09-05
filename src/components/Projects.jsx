@@ -233,7 +233,7 @@ export default function Projects() {
   const [showMore, setShowMore] = useState(false);
 
   return (
-    <section id="projects" className="bg-surface py-20">
+    <section id="projects" className="stack-section flex flex-col justify-center bg-surface py-20">
       <div className="section-shell">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
