@@ -91,33 +91,15 @@ button {
   }
 }
 
-/*
- * Stacked-scroll sections: a section pins to the viewport and the next one
- * (later in the DOM, so painted on top) slides up over it. Every section must
- * keep an opaque background or the pinned one behind it shows through.
- *
- * `top` is overwritten per-section from App.jsx. A section taller than the
- * viewport needs a negative top equal to its overflow, so that it pins only
- * once its bottom edge reaches the bottom of the screen — with a flat
- * `top: 0` it would pin as soon as its top edge hit the top of the screen and
- * everything below its first screenful would be unreachable. CSS can't read
- * an element's own height, so that offset is measured in JS. The 0 here is
- * just the correct value for a section that exactly fills the viewport.
- */
-.stack-section {
-  position: sticky;
-  top: 0;
+.page-section {
   min-height: 100vh;
+  scroll-margin-top: 4rem;
 }
 
-/* Every section except the first gets the lip that sells the slide-over. */
-.stack-section:not(:first-child) {
+.page-section.certifications-section {
+  min-height: max(120vh, 960px);
+}
+
+.page-section:not(:first-child) {
   border-top: 1px solid var(--color-outline-variant);
-  box-shadow: 0 -24px 60px -12px rgba(0, 0, 0, 0.55);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .stack-section {
-    position: static;
-  }
 }

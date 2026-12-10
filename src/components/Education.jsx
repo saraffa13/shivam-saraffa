@@ -27,7 +27,7 @@ const educationData = [
 
 export default function Education() {
   return (
-    <section id="education" className="stack-section flex flex-col justify-center bg-surface py-20">
+    <section id="education" className="page-section flex flex-col justify-center bg-surface py-20">
       <div className="section-shell">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

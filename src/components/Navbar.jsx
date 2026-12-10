@@ -3,6 +3,7 @@ import { Menu, X } from 'lucide-react';
 
 const links = [
   { name: 'Home', href: '#home' },
+  { name: 'Certifications', href: '#certifications' },
   { name: 'Experience', href: '#experience' },
   { name: 'Projects', href: '#projects' },
   { name: 'Skills', href: '#skills' },
@@ -32,7 +33,7 @@ export default function Navbar() {
           Shivam<span className="text-primary-bright">.</span>
         </a>
 
-        <ul className="hidden items-center gap-8 md:flex">
+        <ul className="hidden items-center gap-6 lg:flex">
           {links.map(({ name, href }) => (
             <li key={name}>
               <a
@@ -48,7 +49,7 @@ export default function Navbar() {
         <button
           type="button"
           onClick={() => setOpen((current) => !current)}
-          className="rounded-md p-2 text-on-surface-variant transition-colors hover:text-primary md:hidden"
+          className="rounded-md p-2 text-on-surface-variant transition-colors hover:text-primary lg:hidden"
           aria-label={open ? 'Close navigation' : 'Open navigation'}
           aria-expanded={open}
         >
@@ -57,11 +58,11 @@ export default function Navbar() {
       </div>
 
       <div
-        className={`fixed inset-x-0 top-16 h-[calc(100vh-4rem)] bg-surface/95 backdrop-blur-md transition-all duration-300 md:hidden ${
+        className={`fixed inset-x-0 top-16 h-[calc(100vh-4rem)] overflow-y-auto bg-surface/95 backdrop-blur-md transition-all duration-300 lg:hidden ${
           open ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
       >
-        <ul className="flex h-full flex-col items-center justify-center gap-10">
+        <ul className="flex min-h-full flex-col items-center justify-center gap-6 py-8">
           {links.map(({ name, href }) => (
             <li key={name}>
               <a

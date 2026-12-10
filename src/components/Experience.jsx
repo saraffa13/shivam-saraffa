@@ -117,7 +117,7 @@ function ExperienceCard({ exp, index }) {
 
 export default function Experience() {
   return (
-    <section id="experience" className="stack-section theme-light flex flex-col justify-center bg-surface-low py-20">
+    <section id="experience" className="page-section theme-light flex flex-col justify-center bg-surface-low py-20">
       <div className="section-shell">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

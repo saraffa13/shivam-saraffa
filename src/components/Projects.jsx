@@ -9,8 +9,17 @@ import Digidukaan from '../assets/digidukaan.png'
 import SarkariPrivateJob from '../assets/sarkariprivatejob.png'
 import Project2 from '../assets/project2.png';
 import Project3 from '../assets/project3.png';
+import Ragbot from '../assets/ragbot.png';
 
 const projects = [
+  {
+    title: 'LiveDocs — Documentation & Code AI Assistant',
+    description:
+      'Independently designed and built a RAG assistant that bridges documentation and source code. Combines keyword and semantic search with relevance reranking, follows connections between functions, and streams conversational answers with citations and direct GitHub links. Developed the complete ingestion, indexing, retrieval, and LLM pipeline, plus a dashboard for managing settings, sources, and builds.',
+    technologies: ['Python', 'FastAPI', 'Haystack', 'Qdrant', 'Hybrid Search', 'RAG'],
+    live: 'https://zynd.ai',
+    image: Ragbot,
+  },
   {
     title: 'LabReport Pro',
     description:
@@ -59,15 +68,15 @@ const projects = [
     live: 'https://prodmedicart.vercel.app/',
     image: Project1,
   },
-  {
-    title: 'Placement Tracking App',
-    description:
-      'Placement process platform with student workflows, company updates, and real-time placement statistics.',
-    technologies: ['React', 'Redux', 'Node.js', 'MongoDB'],
-    github: 'https://github.com/saraffa13/placement23',
-    live: 'https://placement2023-f08ce.web.app/home',
-    image: Project2,
-  },
+  // {
+  //   title: 'Placement Tracking App',
+  //   description:
+  //     'Placement process platform with student workflows, company updates, and real-time placement statistics.',
+  //   technologies: ['React', 'Redux', 'Node.js', 'MongoDB'],
+  //   github: 'https://github.com/saraffa13/placement23',
+  //   live: 'https://placement2023-f08ce.web.app/home',
+  //   image: Project2,
+  // },
 ];
 
 const moreProjects = [
@@ -230,10 +239,10 @@ function TechList({ items, compact = false }) {
 }
 
 export default function Projects() {
-  const [showMore, setShowMore] = useState(false);
+  const [showMore] = useState(false);
 
   return (
-    <section id="projects" className="stack-section flex flex-col justify-center bg-surface py-20">
+    <section id="projects" className="page-section flex flex-col justify-center bg-surface py-20">
       <div className="section-shell">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

@@ -1,10 +1,14 @@
 import { motion } from 'framer-motion';
+import { Award, ArrowUpRight } from 'lucide-react';
 import { FaDownload, FaGithub, FaLinkedin, FaTwitter } from 'react-icons/fa';
 import { SiCodeforces, SiLeetcode } from 'react-icons/si';
 
 const chips = [
   { label: 'RAG', top: '12%', left: '8%', delay: 0 },
+  { label: 'JS', top: '14%', left: '20%', delay: 0 },
+  { label: 'Python', top: '28%', left: '16%', delay: 0 },
   { label: 'LangChain', top: '22%', left: '42%', delay: 0.4 },
+  { label: 'AI Agents', top: '35%', left: '30%', delay: 0.4 },
   { label: 'NestJS', top: '8%', left: '62%', delay: 0.8 },
   { label: 'Next.js', top: '20%', left: '78%', delay: 0.2 },
   { label: 'PostgreSQL', top: '48%', left: '5%', delay: 1.0 },
@@ -83,7 +87,7 @@ function FloatingSocial({ icon, url, label, index }) {
 
 export default function Hero() {
   return (
-    <section id="home" className="stack-section relative flex min-h-screen items-center overflow-hidden bg-surface">
+    <section id="home" className="page-section relative flex min-h-screen items-center overflow-hidden bg-surface">
       <div
         className="absolute inset-0 opacity-[0.04]"
         style={{
@@ -103,6 +107,18 @@ export default function Hero() {
           >
             Full Stack &amp; AI Engineer
           </motion.p>
+
+          <a
+            href="https://www.credly.com/badges/12b6d541-99b5-45d6-b162-165c1d214661"
+            target="_blank"
+            rel="noreferrer"
+            className="mb-6 inline-flex max-w-full items-center gap-3 rounded-lg border border-primary/30 bg-primary/10 px-4 py-3 text-sm font-semibold text-primary transition-colors hover:border-primary hover:bg-primary/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+          >
+            <Award size={20} className="shrink-0" aria-hidden="true" />
+            <span>Claude Certified Architect</span>
+            <ArrowUpRight size={16} className="shrink-0" aria-hidden="true" />
+            <span className="sr-only"> — View certificate on Credly (opens in a new tab)</span>
+          </a>
 
           <motion.h1
             initial={{ opacity: 0, y: 20 }}

@@ -59,7 +59,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="stack-section theme-light flex flex-col justify-center bg-surface-low py-20">
+    <section id="contact" className="page-section theme-light flex flex-col justify-center bg-surface-low py-20">
       <div className="section-shell">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
