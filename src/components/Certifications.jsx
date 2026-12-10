@@ -40,7 +40,8 @@ export default function Certifications() {
                 href="https://www.credly.com/badges/12b6d541-99b5-45d6-b162-165c1d214661"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-on-primary transition-opacity hover:opacity-80"
+                className="inline-flex items-center gap-2 rounded-lg px-4 py-3 text-sm font-semibold text-white transition-all duration-200 hover:scale-[1.02]"
+                style={{ background: 'linear-gradient(135deg, #3b82f6 0%, #6366f1 100%)' }}
               >
                 View on Credly <ArrowUpRight size={16} aria-hidden="true" />
                 <span className="sr-only">(opens in a new tab)</span>

@@ -99,7 +99,7 @@ export default function Contact() {
 
             <div>
               <p className="mb-4 font-mono text-xs uppercase tracking-widest text-outline">Follow Me</p>
-              <div className="flex gap-3">
+              <div className="flex flex-wrap gap-3">
                 {socialLinks.map((social) => (
                   <a
                     key={social.label}
@@ -107,9 +107,10 @@ export default function Contact() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label={social.label}
-                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-outline-variant text-on-surface-variant transition-all duration-200 hover:border-primary hover:text-primary"
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-outline bg-surface-container px-4 py-2.5 text-sm font-semibold text-on-surface shadow-sm transition-colors duration-200 hover:border-primary hover:bg-surface-high hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
                   >
                     {social.icon}
+                    <span>{social.label}</span>
                   </a>
                 ))}
               </div>
