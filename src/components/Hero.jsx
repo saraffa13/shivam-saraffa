@@ -46,7 +46,37 @@ function Profile() {
     <aside className="hero-profile flex flex-col items-center">
       <div className="scanner">
         <div className="portrait">
-          <img src={portrait} alt="Shivam Kumar Saraffa" width="460" height="460" />
+          <svg viewBox="0 0 460 460" role="img" aria-label="Shivam Kumar Saraffa">
+            <defs>
+              {/* Keep the outline in the source photo's coordinates as the frame scales. */}
+              <clipPath id="hero-portrait">
+                <path d="
+                  M 229 2
+                  C 206 2 183 16 171 35
+                  C 147 52 158 74 156 119
+                  C 150 114 150 131 153 144
+                  Q 156 157 166 162
+                  Q 170 181 177 192
+                  L 178 205
+                  C 166 210 161 228 139 239
+                  L 40 277 Q 30 279 30 291
+                  C 31 354 22 402 13 460
+                  H 441
+                  Q 428 361 411 282
+                  L 310 242
+                  Q 287 234 278 212
+                  L 278 192
+                  Q 288 181 290 163
+                  C 299 154 303 139 303 125
+                  Q 302 120 298 123
+                  C 296 98 307 68 295 53
+                  Q 293 34 276 24
+                  Q 251 2 229 2 Z"
+                />
+              </clipPath>
+            </defs>
+            <image href={portrait} width="460" height="460" clipPath="url(#hero-portrait)" />
+          </svg>
         </div>
         <svg viewBox="0 0 320 320" className="absolute inset-0 w-full" fill="none" stroke="currentColor" aria-hidden="true">
           <circle cx="160" cy="160" r="144" strokeDasharray="78 35.1" opacity=".58" />
